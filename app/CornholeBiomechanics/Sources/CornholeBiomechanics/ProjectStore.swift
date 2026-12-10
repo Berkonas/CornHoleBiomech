@@ -351,7 +351,7 @@ final class ProjectStore: ObservableObject {
             if let directory = analysisURL(for: current) {
                 let marker = ["reason": "Camera view, throwing side, or target direction changed. Reanalyze before interpretation."]
                 try JSONEncoder().encode(marker).write(to: directory.appendingPathComponent("needs_reanalysis.json"), options: .atomic)
-                updated.analysisStatus = "Metadata changed — reanalyze"
+                updated.analysisStatus = "Metadata changed, reanalyze"
             }
         }
         try updateTrial(updated)
@@ -686,7 +686,7 @@ final class ProjectStore: ObservableObject {
     /// Choose one or more throw videos (a whole session can be imported at once).
     func chooseVideos(completion: @escaping ([URL]) -> Void) {
         let panel = NSOpenPanel()
-        panel.title = "Choose Throw Videos"
+        panel.title = "Choose throw videos"
         panel.message = "Select one or more videos. Each becomes a throw and is analyzed automatically."
         panel.canChooseFiles = true
         panel.canChooseDirectories = false
@@ -733,7 +733,7 @@ final class ProjectStore: ObservableObject {
 
     func exportFolder(at source: URL, suggestedName: String) {
         let panel = NSSavePanel()
-        panel.title = "Export Research Artifacts"
+        panel.title = "Export research artifacts"
         panel.nameFieldStringValue = suggestedName
         panel.canCreateDirectories = true
         guard panel.runModal() == .OK, let destination = panel.url else { return }
@@ -857,7 +857,7 @@ final class ProjectStore: ObservableObject {
                 value.trials[index].preparedVideoRelativePath = relative
                 value.trials[index].preparationDirectoryRelativePath = relativePathIfContained(revision.deletingLastPathComponent().deletingLastPathComponent(), by: root)
                 value.trials[index].analysisRelativePath = nil
-                value.trials[index].analysisStatus = "Video changed — analyze again"
+                value.trials[index].analysisStatus = "Video changed, analyze again"
             }
         } catch {
             if let oldAnalysis { try? fileManager.moveItem(at: archive, to: oldAnalysis) }
@@ -960,7 +960,7 @@ final class ProjectStore: ObservableObject {
         try ensureDirectoryStructure(at: url)
         try beginAccessing(url)
         projectURL = url
-        project = StudyProject(name: "Athlete Library")
+        project = StudyProject(name: "Athlete library")
         missingLibraryURL = nil
         selectedAthleteID = nil
         selectedTrialID = nil

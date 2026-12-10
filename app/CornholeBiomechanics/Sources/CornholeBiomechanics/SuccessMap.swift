@@ -419,7 +419,7 @@ struct SuccessMap: View {
             }
             .font(.caption.weight(.medium))
             if !throwsList.isEmpty {
-                Text("● hole · ◆ board · ✕ miss · ○ no result — each measured throw at its own speed and angle; the colours use the current height and distance.")
+                Text("● hole · ◆ board · ✕ miss · ○ no result. Each measured throw at its own speed and angle; the colours use the current height and distance.")
                     .font(.caption).foregroundStyle(.secondary)
             }
         }

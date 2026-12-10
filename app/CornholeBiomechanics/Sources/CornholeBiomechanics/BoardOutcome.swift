@@ -187,7 +187,7 @@ struct WhereItEndedCard: View {
                 if recorded == suggested {
                     Label("Matches the recorded result", systemImage: "checkmark.circle.fill").foregroundStyle(.green).font(.callout)
                 } else {
-                    Button(recorded == nil ? "Use This Result" : "Change to \(Self.label(suggested))") { accept(suggested) }
+                    Button(recorded == nil ? "Use this result" : "Change to \(Self.label(suggested))") { accept(suggested) }
                         .disabled(!canEdit)
                         .help("Record this result for the throw (one click; you can change it any time)")
                 }
@@ -554,7 +554,7 @@ struct ThrowVideoSheet: View {
                 Text(title).font(.title2.weight(.semibold))
                 ResultBadge(score: score)
                 Spacer()
-                Button("Open Full Report") { dismiss(); openReport() }
+                Button("Open full report") { dismiss(); openReport() }
                 Button("Done") { dismiss() }.keyboardShortcut(.defaultAction)
             }
             if let player {

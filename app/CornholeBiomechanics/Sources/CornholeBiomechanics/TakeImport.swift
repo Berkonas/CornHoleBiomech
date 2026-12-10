@@ -64,7 +64,7 @@ struct TakeImportForm: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: Space.xs) {
-            Text("Import Takes").font(.title2.weight(.semibold))
+            Text("Import takes").font(.title2.weight(.semibold))
             Text("Side and front videos named Take_1_Side, Take_1_Front, … for one athlete. Each throw is analysed automatically after import.")
                 .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
@@ -72,10 +72,10 @@ struct TakeImportForm: View {
 
     private var dropZone: some View {
         VStack(spacing: Space.m) {
-            Image(systemName: "folder.badge.plus").font(.system(size: 34, weight: .light)).foregroundStyle(.secondary)
+            Image(systemName: "folder.badge.plus").font(.largeTitle.weight(.light)).foregroundStyle(.secondary)
                 .accessibilityHidden(true)
             Text("Drop the folder of takes here").font(.headline)
-            Button("Choose Folder…") { store.chooseTakeFolder { folder = $0 } }
+            Button("Choose folder…") { store.chooseTakeFolder { folder = $0 } }
         }
         .frame(maxWidth: .infinity, minHeight: 180)
         .background(RoundedRectangle(cornerRadius: Radius.card)
@@ -142,7 +142,7 @@ struct TakeImportForm: View {
                 Text("Takes found")
                 Spacer()
                 if !discovery.takes.isEmpty {
-                    Button(chosen.count == selectableTakes(discovery).count ? "Select None" : "Select All") {
+                    Button(chosen.count == selectableTakes(discovery).count ? "Select none" : "Select all") {
                         chosen = chosen.count == selectableTakes(discovery).count ? [] : Set(selectableTakes(discovery))
                     }
                     .buttonStyle(.link).font(.caption)
@@ -212,7 +212,7 @@ struct TakeImportForm: View {
         switch (take.front != nil, take.side != nil) {
         case (true, true): "side + front"
         case (false, true): "side only"
-        case (true, false): "front only — cannot be analysed"
+        case (true, false): "front only, cannot be analysed"
         default: ""
         }
     }
@@ -324,12 +324,12 @@ struct QueuePanel: View {
                 }
             }
             if analysis.isRunning || analysis.hasQueue {
-                Button(analysis.hasQueue ? "Cancel All" : "Cancel", role: .destructive) {
+                Button(analysis.hasQueue ? "Cancel all" : "Cancel", role: .destructive) {
                     if waitingCount > 1 { confirmsCancel = true } else { analysis.cancel() }
                 }
                 .confirmationDialog("Cancel the whole queue?", isPresented: $confirmsCancel, titleVisibility: .visible) {
-                    Button("Cancel \(waitingCount) Jobs", role: .destructive) { analysis.cancel() }
-                    Button("Keep Going", role: .cancel) {}
+                    Button("Cancel \(waitingCount) jobs", role: .destructive) { analysis.cancel() }
+                    Button("Keep going", role: .cancel) {}
                 } message: {
                     Text("Throws already analysed keep their results. The others can be analysed later from the throw list.")
                 }

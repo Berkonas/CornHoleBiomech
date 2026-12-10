@@ -50,7 +50,7 @@ struct VerdictCard: View {
                     } icon: { Image(systemName: "text.bubble").foregroundStyle(.secondary) }
                     if let refresh {
                         Spacer(minLength: Space.m)
-                        Button("Refresh Summary", systemImage: "arrow.clockwise", action: refresh)
+                        Button("Refresh summary", systemImage: "arrow.clockwise", action: refresh)
                             .disabled(!canRefresh)
                             .help("Rebuild this throw's summary from its saved measurements (the video is not analyzed again)")
                     }

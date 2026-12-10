@@ -41,13 +41,13 @@ struct ReviewInboxView: View {
                     if items.count > 1 { queueList(items, current: current.id) }
                 }
             } else {
-                EmptyState("Nothing Needs Your Eye", symbol: "checkmark.circle",
+                EmptyState("Nothing needs your eye", symbol: "checkmark.circle",
                            message: analysis.hasQueue
                                ? "Throws the cameras are unsure about will appear here as the queue analyses them."
                                : "Every analysed throw has a result the cameras were sure of, or one a person entered.")
             }
         }
-        .navigationTitle("Needs Your Eye")
+        .navigationTitle("Needs your eye")
         .safeAreaInset(edge: .top) { undoBanner }
         .task(id: clipRequest(current)) { clip.load(clipRequest(current), autoplay: !reduceMotion) }
         .onDisappear { clip.stop() }
@@ -108,9 +108,9 @@ struct ReviewInboxView: View {
                 Text(place(trial)).font(.title2.weight(.semibold))
                 Spacer()
                 if let key = trial.takeKey {
-                    Button("Open Take") { store.destination = .take(key) }.buttonStyle(.link)
+                    Button("Open take") { store.destination = .take(key) }.buttonStyle(.link)
                 }
-                Button("Open Report") { store.destination = .throwReport(trial.id) }.buttonStyle(.link)
+                Button("Open report") { store.destination = .throwReport(trial.id) }.buttonStyle(.link)
             }
             ZStack(alignment: .bottomLeading) {
                 Color.black
