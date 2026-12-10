@@ -21,8 +21,8 @@ struct ImportTrialForm: View {
     @State private var sourceAttribution = ""
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Text(videoURLs.count == 1 ? "Import Throw Video" : "Import \(videoURLs.count) Throw Videos").font(.title2.weight(.semibold))
+        VStack(alignment: .leading, spacing: Space.l) {
+            Text(videoURLs.count == 1 ? "Import throw video" : "Import \(videoURLs.count) throw videos").font(.title2.weight(.semibold))
             Label(videoURLs.count == 1 ? videoURLs[0].lastPathComponent : "\(videoURLs[0].lastPathComponent) … \(videoURLs[videoURLs.count - 1].lastPathComponent)",
                   systemImage: videoURLs.count == 1 ? "film" : "film.stack").foregroundStyle(.secondary)
             Form {
@@ -54,7 +54,7 @@ struct ImportTrialForm: View {
             HStack {
                 Spacer()
                 Button("Cancel", role: .cancel) { dismiss() }
-                Button(videoURLs.count == 1 ? "Import Copy" : "Import \(videoURLs.count) Copies") {
+                Button(videoURLs.count == 1 ? "Import copy" : "Import \(videoURLs.count) copies") {
                     var imported: [Trial] = []
                     do {
                         for url in videoURLs {

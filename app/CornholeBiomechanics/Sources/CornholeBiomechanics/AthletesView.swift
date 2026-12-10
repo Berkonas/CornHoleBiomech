@@ -20,8 +20,8 @@ struct AthleteForm: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Text(existing == nil ? "Add Athlete" : "Edit Athlete").font(.title2.weight(.semibold))
+        VStack(alignment: .leading, spacing: Space.l) {
+            Text(existing == nil ? "Add athlete" : "Edit athlete").font(.title2.weight(.semibold))
             Form {
                 TextField("Participant code or name", text: $draft.participantCode)
                 Picker("Dominant throwing hand", selection: $draft.dominantHand) {
@@ -40,7 +40,7 @@ struct AthleteForm: View {
             HStack {
                 Spacer()
                 Button("Cancel", role: .cancel) { dismiss() }
-                Button(existing == nil ? "Add Athlete" : "Save Changes") {
+                Button(existing == nil ? "Add athlete" : "Save changes") {
                     do {
                         if var changed = existing {
                             changed.participantCode = draft.participantCode.trimmingCharacters(in: .whitespacesAndNewlines)

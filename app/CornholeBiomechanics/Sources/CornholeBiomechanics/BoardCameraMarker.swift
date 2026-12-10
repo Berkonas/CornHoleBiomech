@@ -69,7 +69,7 @@ struct BoardCameraMarker: View {
                 Button("Done") { dismiss() }.keyboardShortcut(.defaultAction)
             }
         }
-        .padding(20).frame(width: 880)
+        .padding(Space.xl).frame(width: 880)
         .task(id: videoURL) { await loadVideo() }
         .task(id: time) { await loadFrame() }
     }

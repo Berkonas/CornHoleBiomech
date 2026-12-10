@@ -82,7 +82,7 @@ struct VideoPoseEditor: View {
                                 angleBadge("Trunk inclination", field: "trunk_inclination_deg")
                             }
                             Spacer()
-                            Text("Frame \(currentFrame)").monospacedDigit().padding(7).background(.black.opacity(0.65), in: Capsule()).foregroundStyle(.white)
+                            Text("Frame \(currentFrame)").monospacedDigit().padding(Space.s).background(.black.opacity(0.65), in: Capsule()).foregroundStyle(.white)
                         }.padding()
                         Spacer()
                     }
@@ -90,7 +90,7 @@ struct VideoPoseEditor: View {
             }
             .aspectRatio(data.geometry.map { Double($0.width) / Double($0.height) } ?? 16 / 9, contentMode: .fit)
             Divider()
-            VStack(spacing: 10) {
+            VStack(spacing: Space.m) {
                 HStack {
                     Button { step(-1) } label: { Label("Previous frame", systemImage: "backward.frame.fill") }.labelStyle(.iconOnly)
                     Button { player.timeControlStatus == .playing ? player.pause() : player.play() } label: { Label("Play or pause", systemImage: player.timeControlStatus == .playing ? "pause.fill" : "play.fill") }.labelStyle(.iconOnly)
@@ -104,7 +104,7 @@ struct VideoPoseEditor: View {
                      ? "Pause, then drag a joint. Corrections are stored separately from the raw tracking and can be undone. Re-analyze after edits."
                      : "Bag tracking begins from one reviewed rectangle; cyan is automatic, yellow is manual, and purple is reviewed interpolation. The raw track is never changed. Re-analyze after edits.")
                     .font(.caption).foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
-            }.padding(14)
+            }.padding(Space.l)
         }
         .focusedSceneObject(data)
         .sheet(isPresented: $showCoordinates) {
@@ -151,7 +151,7 @@ struct VideoPoseEditor: View {
     }
 
     private var bodyActions: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: Space.m) {
             HStack {
                 Picker("Selected landmark", selection: $selectedLandmark) {
                     ForEach(primaryLandmarks, id: \.self) { Text($0.replacingOccurrences(of: "_", with: " ").capitalized).tag($0) }
@@ -248,7 +248,7 @@ struct VideoPoseEditor: View {
     private func angleBadge(_ label: String, field: String) -> some View {
         let value = data.value(field: field, frame: currentFrame)
         return Text(value.map { "\(label): \($0.formatted(.number.precision(.fractionLength(1))))°" } ?? "\(label): unavailable")
-            .font(.caption.monospacedDigit()).padding(7).background(.black.opacity(0.65), in: Capsule()).foregroundStyle(.white)
+            .font(.caption.monospacedDigit()).padding(Space.s).background(.black.opacity(0.65), in: Capsule()).foregroundStyle(.white)
     }
     /// The frame actually on screen: read from the player while playing, else the inspected frame.
     private var displayedFrame: Int {
@@ -321,7 +321,7 @@ private struct BagCoordinateEditor: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Correct Bag Centroid").font(.title2.weight(.semibold))
+            Text("Correct bag centroid").font(.title2.weight(.semibold))
             Text("Frame \(frame) · analysis video pixels, measured from the top-left corner.").foregroundStyle(.secondary)
             TextField("X pixel", text: $x)
             TextField("Y pixel", text: $y)
@@ -330,7 +330,7 @@ private struct BagCoordinateEditor: View {
             HStack {
                 Spacer()
                 Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction)
-                Button("Apply Correction") {
+                Button("Apply correction") {
                     guard let point else { return }
                     data.setBagCorrection(frame: frame, x: point.0, y: point.1)
                     dismiss()
@@ -387,7 +387,7 @@ private struct BagOverlay: View {
     private var color: Color {
         switch data.bagProvenance(frame: frame) {
         case "manual": .yellow
-        case "interpolated", "reviewed_interpolation": .purple
+        case "interpolated", "reviewed_interpolation": .orange
         default: .cyan
         }
     }
@@ -467,8 +467,8 @@ struct QualityEventsView: View {
     private var currentEventFrame: Int { data.inspectionFrame }
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                Text("Measurement Quality").font(.title2.weight(.semibold))
+            VStack(alignment: .leading, spacing: Space.l) {
+                Text("Measurement quality").font(.title2.weight(.semibold))
                 if let quality = data.results?.quality {
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 180))], spacing: 12) {
                         metric("Average confidence", quality.averagePoseConfidence?.formatted(.number.precision(.fractionLength(2))) ?? "Unavailable")
@@ -487,7 +487,7 @@ struct QualityEventsView: View {
                 }
                 if let bag = data.results?.bag {
                     Divider()
-                    Text("Bag Tracking Review").font(.title2.weight(.semibold))
+                    Text("Bag tracking review").font(.title2.weight(.semibold))
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 180))], spacing: 12) {
                         metric("Automatic coverage", "\(bag.automaticTrackingCoveragePercent.formatted(.number.precision(.fractionLength(1))))%")
                         metric("Effective coverage", "\(bag.effectiveTrackingCoveragePercent.formatted(.number.precision(.fractionLength(1))))%")
@@ -508,11 +508,11 @@ struct QualityEventsView: View {
                     Text(bag.qualityNote).font(.caption).foregroundStyle(.secondary)
                 } else {
                     Divider()
-                    Text("Bag tracking has not started. In the Bag tab, pause near release and use Select & track bag. Review the resulting path to unlock release measurements.")
+                    Text("Bag tracking has not started. In the Bag tab, pause near release and use Select & track bag. Release measurements appear once you review the path.")
                         .font(.callout).foregroundStyle(.secondary)
                 }
                 Divider()
-                Text("Movement Events").font(.title2.weight(.semibold))
+                Text("Movement events").font(.title2.weight(.semibold))
                 Text("The frame carries over from the Body landmarks and Bag tabs. Use Mark event while watching the video, or adjust its frame here. Automatic and manual values remain separate. Visible release is frame-limited—at 60 fps, one frame is about 16.7 ms.").foregroundStyle(.secondary)
                 Stepper("Correction frame: \(currentEventFrame)", value: $data.inspectionFrame, in: 0...max(0, (data.geometry?.frameCount ?? 1) - 1))
                 ForEach(eventNames.map(\.0), id: \.self) { name in
@@ -527,7 +527,7 @@ struct QualityEventsView: View {
                             if event.manualFrame != nil { StatusPill(text: "Manual", color: .blue) }
                             else if event.confirmedBy == "automatic_physics" { StatusPill(text: "Automatic ✓", color: .green) }
                             Button("Set to \(currentEventFrame)") { data.setManualEvent(name: name, frame: currentEventFrame) }
-                            Button("Use Automatic") { data.setManualEvent(name: name, frame: nil) }.disabled(event.manualFrame == nil)
+                            Button("Use automatic") { data.setManualEvent(name: name, frame: nil) }.disabled(event.manualFrame == nil)
                         }.padding(12).background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: 9))
                     }
                 }
@@ -559,8 +559,8 @@ struct TrialEditForm: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Text("Edit Throw").font(.title2.weight(.semibold))
+        VStack(alignment: .leading, spacing: Space.l) {
+            Text("Edit throw").font(.title2.weight(.semibold))
             Form {
                 TextField("Display name (optional)", text: $name)
                 Picker("Camera view", selection: $view) { ForEach(CameraView.allCases) { Text($0.label).tag($0) } }

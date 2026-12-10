@@ -21,9 +21,9 @@ struct ThrowListView: View {
             if trials.isEmpty {
                 ScrollView {
                     VStack(spacing: Space.l) {
-                        EmptyState("No Throws Yet", symbol: "video.badge.plus",
+                        EmptyState("No throws yet", symbol: "video.badge.plus",
                                    message: "Import this athlete's two-camera takes (Take_N_Front and Take_N_Side), or single side-view videos.",
-                                   action: store.project == nil ? nil : ("Import Takes", beginTakeImport))
+                                   action: store.project == nil ? nil : ("Import takes", beginTakeImport))
                         RecordingGuide().padding(.horizontal, Space.l)
                     }
                     .padding(.vertical, Space.xl)
@@ -80,8 +80,8 @@ struct ThrowListView: View {
         .toolbar {
             ToolbarItem(placement: .primaryAction) {
                 Menu {
-                    Button("Import Takes… (⇧⌘T)", action: beginTakeImport)
-                    Button("Import Single Videos… (⇧⌘I)", action: beginImport)
+                    Button("Import takes… (⇧⌘T)", action: beginTakeImport)
+                    Button("Import single videos… (⇧⌘I)", action: beginImport)
                         .disabled(analysis.isRunning)
                 } label: { Label("Import", systemImage: "plus") }
                     .help("Import throws; they are analysed automatically, one at a time")
@@ -139,11 +139,11 @@ struct ThrowListView: View {
     @ViewBuilder private func menu(for trial: Trial) -> some View {
         Button(trial.analysisRelativePath == nil ? "Analyze" : "Re-analyze") { analyze(trial) }
             .disabled(analysis.isRunning || !store.videoState(for: trial).isAvailable)
-        Button("Reveal Video") { store.revealVideo(for: trial) }
+        Button("Reveal video") { store.revealVideo(for: trial) }
         Button("Locate / Relink Video…") { store.locateAndRelinkVideo(for: trial) }
             .disabled(analysis.isRunning)
         Divider()
-        Button("Delete Throw…") { deleting = trial }
+        Button("Delete throw…") { deleting = trial }
             .disabled(analysis.isRunning)
     }
 
@@ -311,7 +311,7 @@ struct RecordingGuideSheet: View {
     @Environment(\.dismiss) private var dismiss
     var body: some View {
         VStack(alignment: .leading, spacing: Space.l) {
-            Text("Recording Guide").font(.title2.weight(.semibold))
+            Text("Recording guide").font(.title2.weight(.semibold))
             RecordingGuide()
             HStack { Spacer(); Button("Done") { dismiss() }.keyboardShortcut(.defaultAction) }
         }

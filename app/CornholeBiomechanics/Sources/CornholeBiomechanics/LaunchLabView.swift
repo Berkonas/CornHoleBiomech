@@ -65,7 +65,7 @@ struct LaunchLabContent: View {
         Page {
             VStack(alignment: .leading, spacing: Space.xs) {
                 Text("Launch Lab").font(.largeTitle.weight(.bold))
-                Text("Change how the bag leaves the hand and see where a drag-free bag first lands — and how forgiving that release is.")
+                Text("Change how the bag leaves the hand and see where a drag-free bag first lands, and how forgiving that release is.")
                     .font(.title3).foregroundStyle(.secondary)
             }
             HStack(alignment: .top, spacing: Space.xl) {
@@ -172,7 +172,7 @@ struct LaunchLabContent: View {
             Menu {
                 ForEach(measured) { m in
                     Button { apply(m) } label: {
-                        Text("\(m.label) — \(number(m.speed, digits: 2)) m/s · \(number(m.angle, digits: 0))° · \(number(m.height, digits: 2)) m\(scoreSuffix(m.score))")
+                        Text("\(m.label): \(number(m.speed, digits: 2)) m/s · \(number(m.angle, digits: 0))° · \(number(m.height, digits: 2)) m\(scoreSuffix(m.score))")
                     }
                 }
             } label: {
@@ -304,7 +304,7 @@ struct LaunchLabContent: View {
             }
             Group {
                 if let largest {
-                    Text("Here, \(largest.1.replacingOccurrences(of: "per ", with: "")) of \(largest.0.lowercased()) moves first contact \(number(abs(largest.2), digits: 0)) cm — \(abs(largest.2) >= holeDiameter ? "more than" : "\(number(abs(largest.2) / holeDiameter * 100, digits: 0))% of") the hole's \(number(holeDiameter, digits: 0)) cm diameter.")
+                    Text("Here, \(largest.1.replacingOccurrences(of: "per ", with: "")) of \(largest.0.lowercased()) moves first contact \(number(abs(largest.2), digits: 0)) cm, \(abs(largest.2) >= holeDiameter ? "more than" : "\(number(abs(largest.2) / holeDiameter * 100, digits: 0))% of") the hole's \(number(holeDiameter, digits: 0)) cm diameter.")
                 } else {
                     Text("Sensitivities are computed when the throw and both small changes land on the board.")
                 }
@@ -329,7 +329,7 @@ struct LaunchLabContent: View {
             .background(Color.primary.opacity(0.04), in: RoundedRectangle(cornerRadius: Space.s))
             VStack(alignment: .leading, spacing: Space.xs) {
                 bullet("First contact is where the path first meets the floor, the front face, or the sloped deck (regulation board: 48 in deck, 3 in front, 12 in back, 6 in hole centred 9 in from the back).")
-                bullet("Hole window: first contact on the deck from 45 cm short of the hole centre to its far edge — bags landing a little short usually slide in. On the board: elsewhere on the deck, or up to 30 cm short of it. Both allowances are stated assumptions, the same as the Python zone report.")
+                bullet("Hole window: first contact on the deck from 45 cm short of the hole centre to its far edge, because bags landing a little short usually slide in. On the board: elsewhere on the deck, or up to 30 cm short of it. Both allowances are stated assumptions, the same as the Python zone report.")
                 bullet("Ignored: air drag (under 1.5 % change in the arc for a 0.45 kg bag), spin, sideways aim, bounce and sliding after contact.")
                 bullet("Measured throws are placed by their scaled release values; how well the model matches real outcomes is checked on the athlete summary.")
             }

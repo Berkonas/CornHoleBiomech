@@ -79,15 +79,15 @@ struct ContentView: View {
 
     @ViewBuilder private var throwList: some View {
         if store.project == nil {
-            EmptyState("No Library", symbol: "externaldrive.badge.questionmark", message: "Choose or create an athlete library.")
+            EmptyState("No library", symbol: "externaldrive.badge.questionmark", message: "Choose or create an athlete library.")
         } else if let athleteID = store.selectedAthleteID, store.selectedAthlete != nil {
             ThrowListView(athleteID: athleteID, beginImport: beginImport, beginTakeImport: beginTakeImport,
                           importFolder: { takeImport = TakeImportRequest(folder: $0) })
         } else if store.project?.athletes.isEmpty == true {
-            EmptyState("No Athletes", symbol: "person.2", message: "Add an athlete, then import videos of their throws.",
-                       action: ("Add Athlete", addAthlete))
+            EmptyState("No athletes", symbol: "person.2", message: "Add an athlete, then import videos of their throws.",
+                       action: ("Add athlete", addAthlete))
         } else {
-            EmptyState("No Athlete Selected", symbol: "person.2", message: "Choose an athlete in the sidebar.")
+            EmptyState("No athlete selected", symbol: "person.2", message: "Choose an athlete in the sidebar.")
         }
     }
 
@@ -102,7 +102,7 @@ struct ContentView: View {
                 if let trial = store.project?.trials.first(where: { $0.id == trialID }) {
                     ThrowReportView(trial: trial).id(trial.id)
                 } else {
-                    EmptyState("Throw Not Found", symbol: "questionmark.video", message: "This throw is no longer in the library.")
+                    EmptyState("Throw not found", symbol: "questionmark.video", message: "This throw is no longer in the library.")
                 }
             case .take(let key):
                 TakeView(key: key).id(key)
@@ -111,7 +111,7 @@ struct ContentView: View {
             case .launchLab:
                 LaunchLabView()
             case nil:
-                EmptyState("No Throw Selected", symbol: "video", message: "Choose a throw or the athlete summary.")
+                EmptyState("No throw selected", symbol: "video", message: "Choose a throw or the athlete summary.")
             }
         }
     }
@@ -185,23 +185,23 @@ struct LibraryRecoveryView: View {
     @EnvironmentObject private var store: ProjectStore
 
     var body: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: Space.xl) {
             if let icon = NSImage(named: NSImage.applicationIconName) {
                 Image(nsImage: icon).resizable().frame(width: 100, height: 100).accessibilityLabel("Cornhole Biomechanics Lab")
             }
-            VStack(spacing: 8) {
-                Text("Athlete Library").font(.largeTitle.weight(.semibold))
+            VStack(spacing: Space.s) {
+                Text("Athlete library").font(.largeTitle.weight(.semibold))
                 Text(store.missingLibraryURL == nil
                      ? "Choose a visible data folder for athletes, throws, and biomechanics results."
                      : "The saved athlete library could not be found. Locate it without losing its records.")
                     .foregroundStyle(.secondary).multilineTextAlignment(.center).frame(maxWidth: 580)
             }
             HStack {
-                Button(store.missingLibraryURL == nil ? "Create Athlete Library…" : "Locate Library…") {
+                Button(store.missingLibraryURL == nil ? "Create athlete library…" : "Locate library…") {
                     if store.missingLibraryURL == nil { store.createProject() } else { store.openProject() }
                 }.buttonStyle(.borderedProminent)
-                if store.missingLibraryURL == nil { Button("Choose Existing Library…") { store.openProject() } }
-                Button("Import Legacy Project…") { store.importLegacyProject() }
+                if store.missingLibraryURL == nil { Button("Choose existing library…") { store.openProject() } }
+                Button("Import legacy project…") { store.importLegacyProject() }
             }
             if let missing = store.missingLibraryURL {
                 Text("Expected location: \(missing.path)").font(.caption.monospaced()).textSelection(.enabled)
@@ -209,7 +209,7 @@ struct LibraryRecoveryView: View {
             Text("Videos and scientific results remain in the selected library folder. Repository builds keep their preferences in the repository too.")
                 .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center).frame(maxWidth: 540)
         }
-        .padding(50)
+        .padding(48)
     }
 }
 

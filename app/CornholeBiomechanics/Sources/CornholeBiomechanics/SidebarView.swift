@@ -20,7 +20,7 @@ struct SidebarView: View {
     var body: some View {
         List(selection: $selection) {
             Section("Review") {
-                Label("Needs Your Eye", systemImage: needsEyeCount > 0 ? "eye.fill" : "eye")
+                Label("Needs your eye", systemImage: needsEyeCount > 0 ? "eye.fill" : "eye")
                     .badge(needsEyeCount)
                     .tag(SidebarItem.reviewInbox)
                     .help("Throws where the cameras could not tell the result")
@@ -44,9 +44,9 @@ struct SidebarView: View {
                 HStack {
                     Text("Athletes")
                     Spacer()
-                    Button("Add Athlete", systemImage: "plus", action: addAthlete)
+                    Button("Add athlete", systemImage: "plus", action: addAthlete)
                         .labelStyle(.iconOnly).buttonStyle(.borderless)
-                        .help("Add Athlete")
+                        .help("Add athlete")
                         .disabled(store.project == nil)
                 }
             }

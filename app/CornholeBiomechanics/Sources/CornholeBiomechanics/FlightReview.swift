@@ -75,7 +75,7 @@ struct FlightReviewEditor: View {
             Toggle("I verified a fixed, level side camera, approximately perpendicular to the flight plane", isOn: $fixedCamera)
             Text("Leave unchecked if the camera pans, tilts or zooms. A side-view label alone does not validate geometry. When the automatic flight was accepted, its camera motion is already removed and its board scale is kept even if this is unchecked.").font(.caption).foregroundStyle(.secondary)
             DisclosureGroup("Optional release-plane scale") {
-                VStack(alignment: .leading, spacing: 10) {
+                VStack(alignment: .leading, spacing: Space.m) {
                     Toggle("Use an independently measured in-plane length", isOn: $useScale)
                     TextField("Known length (meters)", text: $knownLength)
                     TextField("Length between endpoints in this video (pixels)", text: $pixelLength)

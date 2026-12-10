@@ -22,7 +22,7 @@ struct TakeView: View {
         let trials = store.trials(in: key)
         Group {
             if trials.isEmpty {
-                EmptyState("Take Not Found", symbol: "questionmark.video", message: "This take is no longer in the library.")
+                EmptyState("Take not found", symbol: "questionmark.video", message: "This take is no longer in the library.")
             } else {
                 Page {
                     header(trials)
@@ -70,18 +70,18 @@ struct TakeView: View {
             }
             Spacer(minLength: Space.m)
             VStack(alignment: .trailing, spacing: 2) {
-                Text(tally.pointsText).font(.system(size: 34, weight: .semibold).monospacedDigit())
+                Text(tally.pointsText).font(.largeTitle.weight(.semibold).monospacedDigit())
                 Text("points · \(tally.countsText)").font(.callout).foregroundStyle(.secondary).monospacedDigit()
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(tally.points) of \(tally.possible) points. \(tally.inHole) in the hole, \(tally.onBoard) on the board, \(tally.offBoard) off.")
             ControlGroup {
                 Button { if let index, index > 0 { store.destination = .take(keys[index - 1]) } } label: {
-                    Label("Previous Take", systemImage: "chevron.left")
+                    Label("Previous take", systemImage: "chevron.left")
                 }
                 .disabled(index == nil || index == 0)
                 Button { if let index, index + 1 < keys.count { store.destination = .take(keys[index + 1]) } } label: {
-                    Label("Next Take", systemImage: "chevron.right")
+                    Label("Next take", systemImage: "chevron.right")
                 }
                 .disabled(index == nil || (index ?? 0) + 1 >= keys.count)
             }
@@ -952,7 +952,7 @@ struct TakeThrowChip: View {
         .accessibilityAddTraits(.isButton)
         .accessibilityAction(named: "Open report", open)
         .contextMenu {
-            Button("Open Report", action: open)
+            Button("Open report", action: open)
             if !isPersonEntry && trial.analysisRelativePath != nil {
                 Divider()
                 ForEach([ScoreCategory.throughHole, .onBoard, .offBoard]) { score in
