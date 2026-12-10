@@ -303,7 +303,7 @@ struct ThrowReportView: View {
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItemGroup(placement: .primaryAction) {
-            Button("Fix Tracking…", systemImage: "wrench.and.screwdriver") { sheet = .fixTracking }
+            Button("Fix tracking…", systemImage: "wrench.and.screwdriver") { sheet = .fixTracking }
                 .help("Correct body landmarks, the bag track, release, first contact and events")
                 .disabled(busy || !analyzed)
             Button("Re-analyze", systemImage: "arrow.clockwise", action: reanalyze)
@@ -311,14 +311,14 @@ struct ThrowReportView: View {
                 .disabled(busy || !store.videoState(for: trial).isAvailable)
             Menu("More", systemImage: "ellipsis.circle") {
                 Button("Trim / Crop…") { sheet = .trim }.disabled(store.originalVideoURL(for: trial) == nil)
-                Button("Edit Throw…") { sheet = .edit }
-                Button("Record Landing Spot…") { NotificationCenter.default.post(name: .addTrialOutcome, object: nil) }
+                Button("Edit throw…") { sheet = .edit }
+                Button("Record landing spot…") { NotificationCenter.default.post(name: .addTrialOutcome, object: nil) }
                 Divider()
-                Button("Reveal Video") { store.revealVideo(for: trial) }
+                Button("Reveal video") { store.revealVideo(for: trial) }
                 Button("Locate / Relink Video…") { store.locateAndRelinkVideo(for: trial) }
-                Button("Export Package…") { store.exportAnalysis(for: trial) }.disabled(!analyzed)
+                Button("Export package…") { store.exportAnalysis(for: trial) }.disabled(!analyzed)
                 Divider()
-                Button("Delete Throw…", role: .destructive) { confirmsDelete = true }
+                Button("Delete throw…", role: .destructive) { confirmsDelete = true }
             }
             .help("More actions for this throw")
             .disabled(busy)
@@ -684,14 +684,14 @@ struct ThrowReportContent: View {
                 UnanalyzedVideoPreview(url: videoURL).id(videoURL).frame(height: 380)
                     .clipShape(RoundedRectangle(cornerRadius: Radius.card))
                 HStack {
-                    Button("Analyze Throw", systemImage: "play.fill", action: actions.reanalyze).buttonStyle(.borderedProminent)
+                    Button("Analyze throw", systemImage: "play.fill", action: actions.reanalyze).buttonStyle(.borderedProminent)
                     Button("Trim / Crop…", action: actions.trim).disabled(!canTrim)
                 }
                 .disabled(!actions.canEdit)
                 Text("One throw per clip. Keep the athlete, the whole flight and the board in view.").font(.caption).foregroundStyle(.secondary)
             } else {
                 Label("The recording for this throw could not be found.", systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
-                Button("Locate Video…", action: actions.locateVideo).disabled(!actions.canEdit)
+                Button("Locate video…", action: actions.locateVideo).disabled(!actions.canEdit)
             }
         }
     }
@@ -943,10 +943,10 @@ struct ThrowReportContent: View {
                 warningsSection
                 provenanceSection
                 HStack {
-                    Button("Export Package…", systemImage: "square.and.arrow.up", action: actions.export).disabled(!actions.canEdit)
-                    Button("Open Local Report", action: actions.openReport)
+                    Button("Export package…", systemImage: "square.and.arrow.up", action: actions.export).disabled(!actions.canEdit)
+                    Button("Open local report", action: actions.openReport)
                     if let url = data.analysisURL {
-                        Button("Inspect Saved Settings") { NSWorkspace.shared.open(url.appendingPathComponent("manifest.json")) }
+                        Button("Inspect saved settings") { NSWorkspace.shared.open(url.appendingPathComponent("manifest.json")) }
                     }
                     Spacer()
                     Text(trial.isTwoCamera ? "Release and body: projected 2D from the side camera; left/right from the front camera."

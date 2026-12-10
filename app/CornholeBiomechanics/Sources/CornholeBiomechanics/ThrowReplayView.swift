@@ -227,11 +227,11 @@ struct ThrowReplayView: View {
         .padding(8).background(.black.opacity(0.55), in: RoundedRectangle(cornerRadius: 7))
     }
     private func legendRow(_ swatch: some View, _ text: String) -> some View {
-        HStack(spacing: 6) { swatch; Text(text) }
+        HStack(spacing: Space.s) { swatch; Text(text) }
     }
 
     private var timeline: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Space.s) {
             GeometryReader { geometry in
                 let width = geometry.size.width
                 let last = Double(max(replay.frame_count - 1, 1))
@@ -282,7 +282,7 @@ struct ThrowReplayView: View {
             Text("Frame \(currentFrame) · \(relativeTime(currentFrame))").font(.callout.monospacedDigit()).foregroundStyle(.secondary)
             Spacer()
             if mode == .animation, scene != nil {
-                Button("Export Figure…", systemImage: "square.and.arrow.down", action: exportFigure)
+                Button("Export figure…", systemImage: "square.and.arrow.down", action: exportFigure)
                     .help("Save the side and top panels at this frame as a PNG figure")
             }
         }
@@ -387,12 +387,12 @@ struct ThrowReplayView: View {
 func eventColor(_ key: String) -> Color {
     switch key {
     case "release": .red
-    case "apex": .purple
+    case "apex": .secondary
     case "first_contact": .blue
-    case "final_rest": Color(red: 0.2, green: 0.6, blue: 0.3)
-    case "into_hole": Color(red: 0.1, green: 0.65, blue: 0.2)
+    case "final_rest": .green
+    case "into_hole": .green
     case "peak_wrist_speed": .teal
-    case "peak_elbow_extension": .indigo
+    case "peak_elbow_extension": .brown
     default: .gray
     }
 }

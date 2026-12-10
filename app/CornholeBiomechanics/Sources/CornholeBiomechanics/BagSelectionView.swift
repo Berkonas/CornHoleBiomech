@@ -74,7 +74,7 @@ struct BagSelectionView: View {
                     dismiss(); onTrack()
                 }.buttonStyle(.borderedProminent).disabled(rectangle == nil || image == nil)
             }
-        }.padding(20).task {
+        }.padding(Space.xl).task {
             do {
                 let generator = AVAssetImageGenerator(asset: AVURLAsset(url: videoURL))
                 generator.appliesPreferredTrackTransform = true

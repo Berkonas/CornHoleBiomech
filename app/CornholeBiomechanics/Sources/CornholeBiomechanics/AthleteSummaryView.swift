@@ -57,7 +57,7 @@ struct AthleteSummaryView: View {
                     if printingReport {
                         ProgressView().controlSize(.small).help("Writing the PDF report…")
                     } else {
-                        Button("Print Report (PDF)…", systemImage: "printer") { printReport() }
+                        Button("Print report (PDF)…", systemImage: "printer") { printReport() }
                             .help("Write a printable PDF report of this athlete's analysed throws into the athlete's reports folder and open it")
                             .disabled(analysedTrials.isEmpty)
                     }
@@ -276,9 +276,9 @@ struct AthleteSummaryContent: View {
     var body: some View {
         if total == 0 {
             // Nothing to summarise: every section would need the same first step.
-            EmptyState("No Throws Yet", symbol: "video.badge.plus",
+            EmptyState("No throws yet", symbol: "video.badge.plus",
                        message: "Import side-view videos of \(athleteName ?? "this athlete")'s throws. The summary compares them once they are analyzed.",
-                       action: actions.canEdit ? ("Import Videos", actions.importVideos) : nil)
+                       action: actions.canEdit ? ("Import videos", actions.importVideos) : nil)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
             Page {
@@ -346,12 +346,12 @@ struct AthleteSummaryContent: View {
 
     /// Dashboard missing although throws are analysed.
     private var noDashboardEmpty: some View {
-        sectionEmpty("rectangle.3.group", "The summary has not been built yet.", action: ("Build Summary", actions.refresh))
+        sectionEmpty("rectangle.3.group", "The summary has not been built yet.", action: ("Build summary", actions.refresh))
     }
 
     /// More analysed throws unblock this: analyse one already imported, else import more.
     private var moreThrowsAction: (label: String, run: () -> Void) {
-        actions.analyzeFirst ?? ("Import Videos", actions.importVideos)
+        actions.analyzeFirst ?? ("Import videos", actions.importVideos)
     }
 
 
@@ -361,17 +361,17 @@ struct AthleteSummaryContent: View {
         Card("Scoring", symbol: "target", subtitle: "Where the bags ended up, from the results recorded on each throw.") {
             if results == 0 || dashboard?.throws_with_outcome == 0 {
                 // Results are the missing input whether or not the summary has been built.
-                sectionEmpty("hand.tap", "No results recorded yet. Open each throw and click Hole, Board or Miss — one click per throw.",
-                             action: actions.recordResults.map { ("Record Results", $0) })
+                sectionEmpty("hand.tap", "No results recorded yet. Open each throw and click Hole, Board or Miss. It takes one click per throw.",
+                             action: actions.recordResults.map { ("Record results", $0) })
             } else if let dashboard {
                 let sports = dashboard.performance.sports
                 if sports?.bags ?? 0 == 0 {
-                    sectionEmpty("hand.tap", "No results recorded yet. Open each throw and click Hole, Board or Miss — one click per throw.",
-                                 action: actions.recordResults.map { ("Record Results", $0) })
+                    sectionEmpty("hand.tap", "No results recorded yet. Open each throw and click Hole, Board or Miss. It takes one click per throw.",
+                                 action: actions.recordResults.map { ("Record results", $0) })
                 } else {
                     tiles(sports)
                     if let bags = sports?.bags, bags < Self.fewBags {
-                        Label("Few bags — early estimate. \(bags) \(bags == 1 ? "bag has" : "bags have") a result; one more hole or miss moves these numbers a lot.",
+                        Label("Few bags, so this is an early estimate. \(bags) \(bags == 1 ? "bag has" : "bags have") a result; one more hole or miss moves these numbers a lot.",
                               systemImage: "info.circle")
                             .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                     }
@@ -379,7 +379,7 @@ struct AthleteSummaryContent: View {
                     if missing > 0 {
                         HStack(spacing: Space.s) {
                             Text("\(missing) analyzed \(missing == 1 ? "throw has" : "throws have") no result yet.").foregroundStyle(.secondary)
-                            if let record = actions.recordResults { Button("Record Results", action: record).buttonStyle(.link) }
+                            if let record = actions.recordResults { Button("Record results", action: record).buttonStyle(.link) }
                         }
                         .font(.caption)
                     }
@@ -476,7 +476,7 @@ struct AthleteSummaryContent: View {
                              action: moreThrowsAction)
             } else {
                 sectionEmpty("chart.line.flattrend.xyaxis", "The throw-to-throw comparison has not been prepared yet.",
-                             action: actions.prepareConsistency.map { ("Prepare Comparison", $0) })
+                             action: actions.prepareConsistency.map { ("Prepare comparison", $0) })
             }
             Divider().padding(.vertical, Space.xs)
             Text("Release and body at a glance").font(.headline)
@@ -611,8 +611,7 @@ struct StatTile: View {
         }
         .padding(Space.m)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).strokeBorder(.separator.opacity(0.6)))
+        .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: Radius.tile))
         .accessibilityElement(children: .combine)
     }
 }
