@@ -51,14 +51,14 @@ struct FixTrackingSheet: View {
                         .id("\(trial.id)-\(tab.rawValue)")
                 }
             } else if store.videoURL(for: trial) == nil {
-                EmptyState("Video Not Found", symbol: "exclamationmark.triangle",
+                EmptyState("Video not found", symbol: "exclamationmark.triangle",
                            message: "The recording for this throw is missing. Locate it to correct the tracking.",
-                           action: ("Locate Video…", { store.locateAndRelinkVideo(for: trial) }))
+                           action: ("Locate video…", { store.locateAndRelinkVideo(for: trial) }))
             } else if tab == .body {
-                EmptyState("No Body Tracking", symbol: "figure.walk",
+                EmptyState("No body tracking", symbol: "figure.walk",
                            message: "This analysis has no body landmarks to correct. Re-analyze the throw to track the body.")
             } else {
-                EmptyState("No Analysis Yet", symbol: "figure.walk", message: "Analyze this throw first; its bag track can then be corrected here.")
+                EmptyState("No analysis yet", symbol: "figure.walk", message: "Analyze this throw first; its bag track can then be corrected here.")
             }
         case .flight:
             if data.analysisURL != nil, data.geometry != nil {
@@ -75,7 +75,7 @@ struct FixTrackingSheet: View {
                     FlightReviewEditor(data: data, frame: data.inspectionFrame)
                 }
             } else {
-                EmptyState("No Flight Yet", symbol: "point.topleft.down.to.point.bottomright.curvepath",
+                EmptyState("No flight yet", symbol: "point.topleft.down.to.point.bottomright.curvepath",
                            message: "Analyze this throw first; its release and first contact can then be reviewed here.")
             }
         case .events:

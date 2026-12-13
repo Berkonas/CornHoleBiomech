@@ -151,7 +151,7 @@ struct WhyItMissedCard: View {
             if let suggested, recorded != suggested {
                 HStack(spacing: Space.s) {
                     Text("Front camera says \(WhereItEndedCard.label(suggested)).").foregroundStyle(.secondary)
-                    Button(recorded == nil ? "Use This Result" : "Change to \(WhereItEndedCard.label(suggested))") { accept(suggested) }
+                    Button(recorded == nil ? "Use this result" : "Change to \(WhereItEndedCard.label(suggested))") { accept(suggested) }
                         .disabled(!canEdit)
                 }
                 .font(.callout)

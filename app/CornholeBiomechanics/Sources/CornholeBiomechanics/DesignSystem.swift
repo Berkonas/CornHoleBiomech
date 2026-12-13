@@ -17,7 +17,7 @@ enum Space {
     static let xs: CGFloat = 4, s: CGFloat = 8, m: CGFloat = 12, l: CGFloat = 16, xl: CGFloat = 24, xxl: CGFloat = 32
 }
 
-enum Radius { static let card: CGFloat = 12 }
+enum Radius { static let card: CGFloat = 12, tile: CGFloat = 8 }
 
 // MARK: - Page and card
 
@@ -44,10 +44,9 @@ struct CardHeader: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.xs) {
-            Group {
-                if let symbol { Label(title, systemImage: symbol) } else { Text(title) }
-            }
-            .font(.title2.weight(.semibold))
+            // Section titles are plain text, as in Apple's own Mac apps. `symbol` is accepted for source
+            // compatibility but no longer drawn, so every card does not open with an icon.
+            Text(title).font(.title3.weight(.semibold))
             if let subtitle { Text(subtitle).font(.callout).foregroundStyle(.secondary) }
         }
         .accessibilityElement(children: .combine)
@@ -55,7 +54,7 @@ struct CardHeader: View {
     }
 }
 
-/// Grouped content on a raised surface: padding 16, corner radius 12, optional header.
+/// Grouped content on the secondary background: padding 16, corner radius 12, no border, optional header.
 struct Card<Content: View>: View {
     private let title: String?
     private let symbol: String?
@@ -74,7 +73,6 @@ struct Card<Content: View>: View {
         .padding(Space.l)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).strokeBorder(.separator.opacity(0.6)))
     }
 }
 
@@ -311,9 +309,8 @@ struct MetricTile: View {
         }
         .padding(Space.m)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(nsColor: .controlBackgroundColor), in: RoundedRectangle(cornerRadius: Radius.card))
-        .overlay(RoundedRectangle(cornerRadius: Radius.card).strokeBorder(.separator.opacity(0.6)))
-        .contentShape(RoundedRectangle(cornerRadius: Radius.card))
+        .background(.quaternary.opacity(0.5), in: RoundedRectangle(cornerRadius: Radius.tile))
+        .contentShape(RoundedRectangle(cornerRadius: Radius.tile))
         // Clicking anywhere on the tile shows its moment in the replay (spec §3.4).
         .onTapGesture { if let seek, let frame = row.frame { seek(frame) } }
         .accessibilityAction(named: "Show in video") { if let seek, let frame = row.frame { seek(frame) } }
@@ -395,7 +392,7 @@ struct ResultBadge: View {
             Text(text)
         }
         .font(.caption.weight(.semibold))
-        .padding(.horizontal, 7).padding(.vertical, 2)
+        .padding(.horizontal, Space.s).padding(.vertical, 2)
         .foregroundStyle(color)
         .background(color.opacity(score == nil ? 0.08 : 0.15), in: Capsule())
         .accessibilityElement(children: .ignore)

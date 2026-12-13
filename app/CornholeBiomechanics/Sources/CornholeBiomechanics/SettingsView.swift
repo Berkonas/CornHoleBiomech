@@ -26,7 +26,7 @@ private struct GeneralSettings: View {
     var body: some View {
         Form {
             Picker("Appearance", selection: $appearance) {
-                Text("Follow System").tag("system")
+                Text("Follow system").tag("system")
                 Text("Light").tag("light")
                 Text("Dark").tag("dark")
             }
@@ -61,7 +61,7 @@ private struct LibrarySettings: View {
                 }
             }
             LabeledContent("") {
-                Button("Import Legacy .cornholeproject…") { store.importLegacyProject() }
+                Button("Import legacy .cornholeproject…") { store.importLegacyProject() }
             }
             Text("Videos and results stay in the selected library folder. Repository builds keep their preferences in the repository too.")
                 .font(.caption).foregroundStyle(.secondary)

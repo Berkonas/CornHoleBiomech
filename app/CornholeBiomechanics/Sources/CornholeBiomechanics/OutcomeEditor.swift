@@ -24,8 +24,8 @@ struct OutcomeEditor: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 26) {
-            VStack(alignment: .leading, spacing: 14) {
-                Text("Record Task Outcome").font(.title2.weight(.semibold))
+            VStack(alignment: .leading, spacing: Space.l) {
+                Text("Record task outcome").font(.title2.weight(.semibold))
                 Text(trial.originalFilename).foregroundStyle(.secondary)
                 Form {
                     TextField("Intended target", text: $outcome.intendedTarget)
@@ -59,7 +59,7 @@ struct OutcomeEditor: View {
                     Button("Clear point") { setPoint(nil, kind: activePoint) }
                     Spacer()
                     Button("Cancel") { dismiss() }
-                    Button("Save Outcome") { save() }.buttonStyle(.borderedProminent).disabled(isSaving)
+                    Button("Save outcome") { save() }.buttonStyle(.borderedProminent).disabled(isSaving)
                 }
                 Button("Save & import next throw…") { save(importNext: true) }
                     .disabled(isSaving || analysis.isRunning)
@@ -161,7 +161,7 @@ private struct BoardView: View {
     @ViewBuilder private func pointMarker(_ point: BoardPoint?, kind: BoardPointKind, size: CGSize) -> some View {
         if let point {
             ZStack {
-                Image(systemName: kind == .intended ? "plus" : kind == .contact ? "circle.fill" : "square.fill").font(.system(size: 17, weight: .bold)).foregroundStyle(kind.color)
+                Image(systemName: kind == .intended ? "plus" : kind == .contact ? "circle.fill" : "square.fill").font(.title3.weight(.bold)).foregroundStyle(kind.color)
                 Circle().stroke(.white, lineWidth: 2).frame(width: 17, height: 17)
             }
             .position(x: size.width * point.xInches / 24, y: size.height * (1 - point.yInches / 48))

@@ -208,7 +208,7 @@ struct ThrowSummaryCard: View {
                     + Text(document.result?.views_agree == false ? " (the side camera saw it differently: check the video)" : "")
                         .foregroundStyle(.secondary)
                 Spacer(minLength: Space.m)
-                Button(recorded == nil ? "Use This Result" : "Change to \(WhereItEndedCard.label(suggested))") { accept(suggested) }
+                Button(recorded == nil ? "Use this result" : "Change to \(WhereItEndedCard.label(suggested))") { accept(suggested) }
                     .disabled(!canEdit)
             }
             .font(.callout)

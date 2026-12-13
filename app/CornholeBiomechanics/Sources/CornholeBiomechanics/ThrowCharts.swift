@@ -144,7 +144,7 @@ struct JointAngleChart: View {
         let hi = max(190, ((finite.max() ?? 180) / 10).rounded(.up) * 10)
         return lo...hi
     }
-    static let trunkInk = Color.indigo
+    static let trunkInk = Color.brown
 
     var body: some View {
         let window = timeline.window

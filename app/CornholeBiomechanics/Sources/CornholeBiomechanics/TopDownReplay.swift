@@ -628,7 +628,7 @@ struct BoardHeroCard: View {
             HStack(alignment: .center) {
                 if let footer { footer }
                 Spacer(minLength: Space.m)
-                Button("Export Figure…", systemImage: "square.and.arrow.down") {
+                Button("Export figure…", systemImage: "square.and.arrow.down") {
                     FigureExport.savePNG(PlanCanvas(scene: scene).padding(12), size: CGSize(width: 1200, height: 640),
                                          suggestedName: figureName)
                 }
@@ -840,7 +840,7 @@ struct ReplayStory: Equatable {
             return
         }
         let panel = NSSavePanel()
-        panel.title = "Export Figure"
+        panel.title = "Export figure"
         panel.allowedContentTypes = [.png]
         panel.canCreateDirectories = true
         panel.nameFieldStringValue = suggestedName.hasSuffix(".png") ? suggestedName : suggestedName + ".png"

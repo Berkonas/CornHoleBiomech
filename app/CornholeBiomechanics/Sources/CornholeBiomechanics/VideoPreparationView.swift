@@ -27,7 +27,7 @@ struct VideoPreparationView: View {
     @State private var timeObserver: Any?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: Space.l) {
             Text("Prepare this throw").font(.title2.bold())
             Text("Trim to one complete throw; keep the athlete, entire flight and receiving board in view. All edits start from your original recording.").foregroundStyle(.secondary)
             if let player, sourceWidth > 0 {

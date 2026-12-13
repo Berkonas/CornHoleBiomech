@@ -233,7 +233,7 @@ struct ThrowComparisonTable: View {
                     .width(min: 56, ideal: 64)
             }
             .contextMenu(forSelectionType: UUID.self) { ids in
-                if let id = ids.first { Button("Open Throw") { open(id) } }
+                if let id = ids.first { Button("Open throw") { open(id) } }
             } primaryAction: { ids in
                 if let id = ids.first { open(id) }
             }
