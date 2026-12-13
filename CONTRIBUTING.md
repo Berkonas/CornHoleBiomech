@@ -43,7 +43,7 @@ python -m pytest tests
 
 ## Data and privacy
 
-This public repository includes the owner-approved project dataset and references. Only contribute recordings and materials you have permission to share publicly. Prefer participant codes such as `Player 1` in new examples. Never commit credentials or private account information. Large media is tracked by Git LFS; install LFS before adding files. Review data changes as carefully as source changes.
+This public repository holds code and documentation only. Do not commit recordings, athlete libraries or QA outputs; `data/` and `qa-artifacts/` are ignored for that reason. Use participant codes such as `Player 1` in examples and fixtures. Never commit credentials or private account information.
 
 ## Repository location
 

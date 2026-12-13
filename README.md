@@ -36,7 +36,7 @@ A native macOS app with a Python science engine, built for **Biomechanics of Hum
 | 🎯 **Release → landing model** | Drag-free flight to a regulation board gives the hole window, landing sensitivity and a per-throw verdict. |
 | 📊 **Evidence, not scores** | Scored-vs-missed differences are reported only when there are ≥ 5 throws per group, Cliff's δ ≥ 0.474 and the difference exceeds measurement noise. |
 | 🎥 **Two-camera takes** | Import paired side/front recordings, synchronize from sound, split throws, and review both views with board-plane landing results. |
-| 🔒 **Local analysis, shared dataset** | All analysis runs on the Mac. The app does not upload recordings automatically; this repository includes the shared project dataset. |
+| 🔒 **Local analysis, private data** | All analysis runs on the Mac. The app never uploads recordings, and athlete recordings and libraries are kept out of this repository. |
 
 ## Screenshots
 
@@ -77,14 +77,14 @@ The full derivations (projectile model, Kalman smoother, PnP, gravity calibratio
 
 ## Quick start
 
-**Requirements:** macOS 15+, Xcode with Swift 6.2, and Python 3.11 or 3.12. Setup needs internet access for Python packages. The complete dataset requires a large download (about 11 GB of unique files plus Git history); allow at least 30 GB free for data, LFS objects, runtime, and builds. GitHub Desktop includes Git LFS, or install [Git LFS](https://git-lfs.com/) for command-line use.
+**Requirements:** macOS 15+, Xcode with Swift 6.2, and Python 3.11 or 3.12. Setup needs internet access for Python packages. Allow about 5 GB free for the Python runtime, pose models and builds. The pose model and the archived app are stored with [Git LFS](https://git-lfs.com/) (GitHub Desktop includes it).
 
 ```bash
 mkdir -p ~/GitHub && cd ~/GitHub
 git lfs install  # GitHub Desktop includes LFS; CLI users install Git LFS first
 git clone https://github.com/Berkonas/CornHoleBiomech.git
 cd CornHoleBiomech
-git lfs pull     # fetch the actual media, models, and archived app
+git lfs pull     # fetch the pose model and archived app
 ./setup.sh        # Python runtime in this checkout’s .venv plus pose models
 ./build_app.sh    # release build, ad-hoc signed, stored in dist/
 ./run_app.sh      # or double-click dist/Cornhole Biomechanics Lab.app
@@ -142,7 +142,11 @@ tools/          annotator.html, a browser tool for blinded manual annotation
 docs/           methods, validation, guides, and archive of earlier revisions
 ```
 
-Recordings, athlete libraries (`data/libraries/`), project references (`research/`), QA outputs, and pose models are versioned here. Large media uses **Git LFS**. This is a public repository: only add recordings/data you intend to share publicly. The environment, caches, preferences, and unpacked build stay local in the checkout.
+## Data
+
+This public repository holds **code and documentation only**. Athlete recordings, athlete libraries, bag-validation frames and QA outputs are not published, and `.gitignore` keeps `data/` and `qa-artifacts/` out of Git. Third-party books and course handouts used during the project are not redistributed either.
+
+To analyse your own throws, record them with the [recording protocol](docs/RECORDING_PROTOCOL.md) and import them in the app; it creates a library folder under `data/libraries/` in your checkout. The original project dataset is archived offline by the project owner and is available on request for course or research use.
 
 ## Documentation
 

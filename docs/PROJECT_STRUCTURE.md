@@ -19,15 +19,9 @@ CornHoleBiomech/
   docs/                        Current methods, guides, and verification
     images/                    Screenshots used by the README
     archive/                   Previous README, research notes, and audits
-  research/                    Shared project references; versioned
-    course/                    Course PDFs
-    books/                     User-owned material, untouched
-    design/                    Earlier design material, not scientific evidence
-  data/                        Recordings, libraries and validation sets; versioned
-    videos/                    Source clips: Player 1–3, Pro reference
-    bag-validation/            Blinded bag-tracking frames for raters
-    spot-check/                Per-throw contact sheets
-  qa-artifacts/                Versioned development QA outputs
+  research/                    Pendulum notes and design research (books and course PDFs are not published)
+  data/                        Local only, ignored by Git: recordings, libraries, validation sets
+  qa-artifacts/                Local only, ignored by Git: development QA outputs
   dist/                        Generated runnable app; ignored by Git
 ```
 

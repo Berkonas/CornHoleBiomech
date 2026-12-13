@@ -67,25 +67,21 @@ The existing feature branches remain available. The migration publishes the
 current local implementation to main; it does not silently replace it with the
 experimental 3D-flight work on `berk/two-camera-takes`.
 
-## Public data and Git LFS
+## Data and Git LFS
 
-At the project owner's explicit request, the existing videos, analysis libraries,
-QA artifacts, project references and model files are included in the public repo.
-The MIT license covers this project's original code; third-party references,
-recordings and model assets retain their original rights and terms. Publication
-here does not grant a new license to third-party materials.
+This public repository holds code and documentation only. Athlete recordings,
+analysis libraries, validation frames and QA outputs are kept out of Git
+(`data/` and `qa-artifacts/` are ignored), and third-party books and course
+handouts are not redistributed. The original project dataset is archived
+offline by the project owner. The MIT license covers this project's original
+code; model assets retain their original terms.
 
-Git LFS stores large binary content separately while Git commits record exact
-content hashes. Small per-frame scene masks and reference-book images use ordinary
-Git to avoid thousands of individual LFS requests. Clone through GitHub Desktop, or install Git LFS and run
-`git lfs install` before cloning, followed by `git lfs pull`. A normal GitHub
-source ZIP may contain LFS pointer files rather than the actual dataset. Check
-`git lfs status` before pushing; check `git lfs fsck` if media appears incomplete.
-GitHub LFS storage/download quotas apply to this shared dataset.
+Git LFS stores the pose model and the archived app. Clone through GitHub
+Desktop, or install Git LFS and run `git lfs install` before cloning, followed
+by `git lfs pull`.
 
-The app does not auto-commit or auto-push. After importing or analyzing data,
-review and commit the changes in GitHub Desktop, then Push origin. Historical
-outputs are retained unchanged even where they mention pre-migration paths.
+The app does not auto-commit or auto-push. Libraries you create under `data/`
+stay on your Mac; back them up separately.
 
 `releases/Cornhole-Biomechanics-Lab-macOS.zip` contains the signed app bundle.
 After cloning and running setup, unzip it into `dist/`, or build from source.

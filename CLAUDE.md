@@ -61,7 +61,7 @@ Only one analysis may run at a time. Full-library runs have crashed the Mac befo
 - More real throws per athlete are needed. The target is 20–40.
 
 ## Data and privacy
-The owner explicitly approved publishing the existing project videos, data, references and model assets in this public repository. These files are versioned, with large binary assets in Git LFS. Do not publish unrelated personal files or credentials; new data must be intended for public sharing. Use codes like `Player 1` in examples and fixtures. The default athlete library lives in `data/libraries/Cornhole Biomechanics Lab Data` inside the checkout; `.local/app-support/library-location.json` remembers the selected library. Don't hand-edit it.
+This public repository holds code and documentation only. Recordings, athlete libraries, QA outputs and third-party references are never committed (`data/` and `qa-artifacts/` are ignored); the project dataset is archived offline. Model assets use Git LFS. Use codes like `Player 1` in examples and fixtures. The default athlete library lives in `data/libraries/Cornhole Biomechanics Lab Data` inside the checkout; `.local/app-support/library-location.json` remembers the selected library. Don't hand-edit it.
 
 ## Git
 Branch from `main` (`name/short-topic`), keep commits focused, and write messages as what the change does. A teammate reviews each PR. CI runs pytest on Python 3.11 and 3.12. Current version: 0.6.2.
